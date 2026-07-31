@@ -42,6 +42,38 @@ function calculateAiCost(tokensUsed) {
 };
 
 // Problem 4 — Top Rated Restaurant Finder
+function topRatedRestaurant(restaurants) {
+    if(!Array.isArray(restaurants) || restaurants.length === 0){
+        return "Invalid";
+    }
 
+    let topRestaurants = restaurants[0];
+
+    for(let i = 0; i < restaurants.length; i++){
+        if(restaurants[i].rating > topRestaurants.rating){
+            topRestaurants = restaurants[i];
+        }
+    };
+    return topRestaurants.name.toUpperCase();
+}
 
 // Problem 5 —Debugging Challenge: API Response Time Monitor
+function averageResponseTime(times) {
+  if (!Array.isArray(times)) {
+    return "Invalid";
+  }
+
+  if (times.length === 0) {
+    return "Invalid";
+  }
+
+  let total = 0;
+  for (let i = 0; i < times.length; i++) {
+    if (typeof times[i] !== "number") {
+      return "Invalid";
+    }
+    total += times[i];
+  }
+
+  return total / times.length;
+}
